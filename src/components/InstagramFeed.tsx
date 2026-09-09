@@ -3,15 +3,15 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../constants'
 const posts = [
   {
     src: '/instagram/post-mei.jpg',
-    alt: 'Post Distinta Contabilidade: MEI em dia — prazos e obrigações sem surpresa',
+    alt: 'Post Distinta Contabilidade: contabilidade MEI em dia, prazos e obrigações fiscais',
   },
   {
     src: '/instagram/post-golpes.jpg',
-    alt: 'Post Distinta Contabilidade: golpe no WhatsApp — pare e confirme',
+    alt: 'Post Distinta Contabilidade: alerta de golpe no WhatsApp e e-mail falso da Receita',
   },
   {
     src: '/instagram/post-ir.jpg',
-    alt: 'Post Distinta Contabilidade: Imposto de Renda sem dor de cabeça',
+    alt: 'Post Distinta Contabilidade: Imposto de Renda PF e PJ sem dor de cabeça',
   },
 ]
 
@@ -49,7 +49,7 @@ export function InstagramFeed() {
               />
               <div className="instagram-widget__meta">
                 <strong>distintacontabilidade</strong>
-                <span>Contabilidade · Santa Catarina</span>
+                <span>Contabilidade MEI e Simples Nacional em todo o Brasil</span>
               </div>
               <span className="instagram-widget__badge">Seguir</span>
             </a>

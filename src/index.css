@@ -1,18 +1,19 @@
 :root {
-  --ink: #1a120b;
-  --ink-soft: #2a1d14;
-  --soil: #3d2a1c;
-  --clay: #6b4a32;
-  --sand: #c9b496;
-  --parchment: #ebe2d2;
-  --ivory: #f7f1e6;
+  --ink: #141412;
+  --ink-soft: #1c1c19;
+  --ink-muted: #2a2a26;
+  --fog: #eceae4;
+  --mist: #f4f3ef;
+  --ivory: #f7f6f2;
+  --muted: #6e6c66;
   --gold: #c4a574;
-  --gold-deep: #a8844f;
-  --gold-soft: #dcc9a8;
+  --gold-deep: #a88955;
+  --gold-soft: #d8c4a0;
+  --gold-line: color-mix(in srgb, var(--gold) 35%, transparent);
   --whatsapp: #1f6b45;
   --whatsapp-hover: #175536;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-body: 'Outfit', 'Segoe UI', sans-serif;
 
   --space-xs: 0.5rem;
@@ -22,14 +23,14 @@
   --space-xl: 3.5rem;
   --space-2xl: 5.5rem;
 
-  --radius: 2px;
+  --radius: 0;
   --shell: min(1120px, calc(100% - 2rem));
   --header-h: 4.25rem;
 
   color-scheme: dark light;
   font-family: var(--font-body);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -75,7 +76,8 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
+  font-optical-sizing: auto;
+  line-height: 1.18;
   margin: 0;
 }
 
@@ -111,49 +113,22 @@ ul {
 
 /* —— Logo —— */
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
+  display: block;
+  height: 2.35rem;
+  width: auto;
+  max-width: 11.5rem;
+  object-fit: contain;
+  object-position: left center;
 }
 
-.logo__mark {
-  width: 2.4rem;
-  height: 2.4rem;
-  flex-shrink: 0;
+.hero__logo {
+  height: clamp(2.75rem, 7vw, 3.75rem);
+  max-width: min(16rem, 72vw);
 }
 
-.logo__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-
-.logo__name {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.logo__tag {
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.hero__logo .logo__mark {
-  width: 3.25rem;
-  height: 3.25rem;
-}
-
-.hero__logo .logo__name {
-  font-size: 2rem;
-}
-
-.hero__logo .logo__tag {
-  font-size: 0.78rem;
+.site-footer .logo {
+  height: 2.6rem;
+  max-width: 13rem;
 }
 
 /* —— Buttons —— */
@@ -196,7 +171,7 @@ ul {
 
 .btn--secondary {
   background: transparent;
-  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
   color: var(--gold-soft);
 }
 
@@ -207,8 +182,8 @@ ul {
 
 .btn--ghost {
   background: transparent;
-  border-color: color-mix(in srgb, var(--ivory) 28%, transparent);
-  color: var(--ivory);
+  border-color: color-mix(in srgb, var(--ivory) 22%, transparent);
+  color: color-mix(in srgb, var(--ivory) 88%, transparent);
 }
 
 .btn--ghost:hover {
@@ -217,12 +192,12 @@ ul {
 }
 
 .section--warm .btn--ghost {
-  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
-  color: var(--ink-soft);
+  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
 }
 
 .section--warm .btn--ghost:hover {
-  border-color: var(--clay);
+  border-color: var(--gold-deep);
   color: var(--ink);
 }
 
@@ -285,9 +260,9 @@ ul {
   padding: calc(var(--header-h) + 2.5rem) 0 4.5rem;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 70% at 70% 20%, #3a2818 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 15% 80%, #2c1c12 0%, transparent 50%),
-    linear-gradient(165deg, #120d09 0%, #1f150e 45%, #2a1c12 100%);
+    radial-gradient(ellipse 70% 55% at 78% 18%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 12% 88%, color-mix(in srgb, var(--gold) 6%, transparent), transparent 55%),
+    linear-gradient(165deg, #10100e 0%, #171714 48%, #1d1d19 100%);
 }
 
 .hero__atmosphere {
@@ -296,56 +271,40 @@ ul {
   pointer-events: none;
 }
 
+.hero__watermark {
+  position: absolute;
+  width: min(72vw, 34rem);
+  height: auto;
+  right: -6%;
+  top: 42%;
+  transform: translateY(-50%);
+  opacity: 0.11;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  animation: watermark-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .hero__glow {
   position: absolute;
-  width: 55vmax;
-  height: 55vmax;
-  right: -12%;
-  top: -18%;
+  width: 48vmax;
+  height: 48vmax;
+  right: -8%;
+  top: -12%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--gold) 28%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 16%, transparent) 0%,
     transparent 68%
   );
-  animation: glow-breathe 8s ease-in-out infinite;
-}
-
-.hero__columns {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  opacity: 0.14;
-  mask-image: linear-gradient(to top, transparent 8%, black 45%, black 75%, transparent 100%);
-}
-
-.hero__columns span {
-  border-inline: 1px solid var(--gold-soft);
-  transform-origin: bottom;
-  animation: column-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero__columns span:nth-child(1) {
-  animation-delay: 0.1s;
-}
-.hero__columns span:nth-child(2) {
-  animation-delay: 0.22s;
-}
-.hero__columns span:nth-child(3) {
-  animation-delay: 0.34s;
-}
-.hero__columns span:nth-child(4) {
-  animation-delay: 0.46s;
-}
-.hero__columns span:nth-child(5) {
-  animation-delay: 0.58s;
+  animation: glow-breathe 9s ease-in-out infinite;
 }
 
 .hero__grain {
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.22;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
 }
@@ -356,23 +315,29 @@ ul {
   max-width: 38rem;
 }
 
-.hero__brand {
-  margin-bottom: 1.75rem;
+.hero__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 1.25rem;
 }
 
 .hero__title {
-  font-size: clamp(2.35rem, 8vw, 4.25rem);
+  font-size: clamp(2.35rem, 7vw, 3.85rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+  letter-spacing: 0;
   color: var(--ivory);
   margin-bottom: 1.15rem;
   text-wrap: balance;
 }
 
 .hero__subtitle {
-  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  font-size: clamp(1rem, 2.6vw, 1.12rem);
   font-weight: 300;
-  color: color-mix(in srgb, var(--parchment) 88%, transparent);
+  color: color-mix(in srgb, var(--ivory) 72%, transparent);
   max-width: 34rem;
   margin-bottom: 2rem;
 }
@@ -407,26 +372,26 @@ ul {
   }
 }
 
-@keyframes column-rise {
+@keyframes watermark-in {
   from {
-    transform: scaleY(0.35);
     opacity: 0;
+    transform: translateY(-46%) scale(1.03);
   }
   to {
-    transform: scaleY(1);
-    opacity: 1;
+    opacity: 0.11;
+    transform: translateY(-50%) scale(1);
   }
 }
 
 @keyframes glow-breathe {
   0%,
   100% {
-    opacity: 0.7;
+    opacity: 0.65;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
@@ -466,13 +431,13 @@ ul {
 }
 
 .about__copy .lede {
-  color: color-mix(in srgb, var(--parchment) 82%, transparent);
+  color: color-mix(in srgb, var(--ivory) 74%, transparent);
   margin-bottom: 1rem;
 }
 
 .about__note {
   font-weight: 300;
-  color: color-mix(in srgb, var(--sand) 85%, transparent);
+  color: color-mix(in srgb, var(--gold-soft) 78%, transparent);
   margin-bottom: 1.75rem;
   max-width: 28rem;
 }
@@ -484,22 +449,21 @@ ul {
 
 .section--warm {
   background:
-    linear-gradient(180deg, #f3ebe0 0%, var(--parchment) 55%, #e5d8c4 100%);
+    linear-gradient(180deg, #f6f5f1 0%, var(--mist) 48%, var(--fog) 100%);
   color: var(--ink);
 }
 
 .section--ink {
   background:
-    radial-gradient(ellipse 80% 50% at 100% 0%, #342216 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 55%),
     var(--ink-soft);
   color: var(--ivory);
 }
 
 .section--alert {
   background:
-    linear-gradient(135deg, #24180f 0%, #1a120b 50%, #2e2015 100%);
+    linear-gradient(135deg, #161614 0%, #121210 50%, #1a1a17 100%);
   color: var(--ivory);
-  border-block: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
 }
 
 .section__intro {
@@ -523,7 +487,10 @@ ul {
 }
 
 .section__intro h2 {
-  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  font-size: clamp(1.9rem, 5vw, 2.85rem);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: 0;
   margin-bottom: 0.9rem;
   text-wrap: balance;
 }
@@ -531,45 +498,45 @@ ul {
 .lede {
   font-size: 1.05rem;
   font-weight: 300;
-  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
 }
 
 .section--ink .lede,
 .section--alert .lede,
 .cta-final .lede {
-  color: color-mix(in srgb, var(--parchment) 78%, transparent);
+  color: color-mix(in srgb, var(--ivory) 68%, transparent);
 }
 
 /* —— Pillars —— */
 .pillars {
   display: grid;
-  gap: 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  gap: 1.75rem;
 }
 
 .pillar {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 1.1rem;
-  padding: 1.6rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  padding: 0.25rem 0;
 }
 
 .pillar__index {
   font-family: var(--font-display);
   font-size: 1.35rem;
+  font-weight: 600;
   color: var(--gold-deep);
   line-height: 1.2;
   padding-top: 0.15rem;
 }
 
 .pillar h3 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
+  font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
 .pillar p {
-  color: color-mix(in srgb, var(--ink) 70%, transparent);
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
   font-weight: 300;
   max-width: 36rem;
 }
@@ -577,23 +544,22 @@ ul {
 /* —— Services —— */
 .services {
   display: grid;
-  gap: 0;
-  border-top: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+  gap: 1.5rem;
 }
 
 .service {
-  padding: 1.55rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+  padding: 0.25rem 0;
 }
 
 .service h3 {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--gold-soft);
   margin-bottom: 0.45rem;
 }
 
 .service p {
-  color: color-mix(in srgb, var(--parchment) 75%, transparent);
+  color: color-mix(in srgb, var(--ivory) 68%, transparent);
   font-weight: 300;
   max-width: 40rem;
 }
@@ -630,8 +596,7 @@ ul {
   grid-template-columns: auto 1fr;
   gap: 1.15rem;
   align-items: start;
-  padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  padding-top: 0.5rem;
 }
 
 .seal {
@@ -673,14 +638,14 @@ ul {
 
 .alert-item p {
   font-weight: 300;
-  color: color-mix(in srgb, var(--parchment) 78%, transparent);
+  color: color-mix(in srgb, var(--ivory) 68%, transparent);
   max-width: 34rem;
 }
 
 /* —— Instagram widget (simulado) —— */
 .section--instagram {
   background:
-    linear-gradient(180deg, #f3ebe0 0%, var(--parchment) 55%, #e5d8c4 100%);
+    linear-gradient(180deg, #f6f5f1 0%, var(--mist) 55%, var(--fog) 100%);
   color: var(--ink);
 }
 
@@ -700,7 +665,7 @@ ul {
 }
 
 .instagram-handle:hover {
-  color: var(--clay);
+  color: var(--gold);
 }
 
 .instagram-layout {
@@ -717,7 +682,7 @@ ul {
 }
 
 .instagram-follow-btn:hover {
-  border-color: var(--clay) !important;
+  border-color: var(--gold-deep) !important;
   color: var(--ink) !important;
 }
 
@@ -847,8 +812,8 @@ ul {
 .cta-final {
   padding: var(--space-2xl) 0;
   background:
-    radial-gradient(ellipse 70% 80% at 50% 120%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
-    linear-gradient(180deg, #1f150e 0%, #120d09 100%);
+    radial-gradient(ellipse 70% 80% at 50% 120%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, #171714 0%, #10100e 100%);
   text-align: center;
 }
 
@@ -874,10 +839,10 @@ ul {
 
 /* —— Footer —— */
 .site-footer {
-  background: #0e0a07;
-  color: color-mix(in srgb, var(--parchment) 80%, transparent);
+  background: #0e0e0c;
+  color: color-mix(in srgb, var(--ivory) 72%, transparent);
   padding: var(--space-xl) 0 var(--space-lg);
-  border-top: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
+  border-top: 1px solid var(--gold-line);
 }
 
 .site-footer__grid {
@@ -915,9 +880,9 @@ ul {
 
 .site-footer__bottom {
   padding-top: 1.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--gold) 12%, transparent);
+  border-top: 1px solid var(--gold-line);
   font-size: 0.82rem;
-  color: color-mix(in srgb, var(--sand) 55%, transparent);
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
 }
 
 /* —— Floating contacts —— */
@@ -1060,6 +1025,13 @@ ul {
     max-width: 44rem;
   }
 
+  .hero__watermark {
+    width: min(48vw, 38rem);
+    right: 4%;
+    top: 50%;
+    opacity: 0.12;
+  }
+
   .about {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     min-height: 36rem;
@@ -1103,7 +1075,7 @@ ul {
   }
 
   .hero-animate,
-  .hero__columns span,
+  .hero__watermark,
   .hero__glow,
   .social-float--whatsapp,
   .reveal {
@@ -1111,5 +1083,10 @@ ul {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .hero__watermark {
+    opacity: 0.11 !important;
+    transform: translateY(-50%) !important;
   }
 }
